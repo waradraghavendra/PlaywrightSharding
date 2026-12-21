@@ -1,0 +1,22 @@
+{
+  "name": "playwrightsharding",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/waradraghavendra/PlaywrightSharding.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/waradraghavendra/PlaywrightSharding/issues"
+  },
+  "homepage": "https://github.com/waradraghavendra/PlaywrightSharding#readme",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}
