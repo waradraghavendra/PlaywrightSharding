@@ -18,8 +18,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: npm ci
+        env:
+          HOME: /root
       - run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }} --reporter=blob
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
           name: blob-report-${{ matrix.shardIndex }}
