@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@v6
       - run: npm ci
       - run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }} --reporter=blob
+        env:
+          HOME: /root
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
