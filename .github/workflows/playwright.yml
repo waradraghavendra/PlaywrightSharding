@@ -18,8 +18,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: npm ci
-        env:
-          HOME: /root
       - run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }} --reporter=blob
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
@@ -37,13 +35,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: npm ci
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v6
         with:
           path: all-blob-reports
           pattern: blob-report-*
           merge-multiple: true
       - run: npx playwright merge-reports --reporter=html ./all-blob-reports
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v6
         with:
           name: html-report
           path: playwright-report
