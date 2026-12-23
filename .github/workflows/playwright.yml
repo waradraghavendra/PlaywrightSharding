@@ -100,7 +100,8 @@ jobs:
           mkdir -p all-allure-results/history
           OWNER="${{ github.repository_owner }}"
           REPO="${{ github.event.repository.name }}"
-          BASE_URL="https://${OWNER,,}.github.io/${REPO}/history"
+          OWNER_LOWER="$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]')"
+          BASE_URL="https://${OWNER_LOWER}.github.io/${REPO}/history"
           
           for file in categories-trend.json duration-trend.json history-trend.json history.json retry-trend.json; do
             curl -sfL "${BASE_URL}/${file}" -o "all-allure-results/history/${file}" || true
@@ -111,6 +112,7 @@ jobs:
         run: |
           OWNER="${{ github.repository_owner }}"
           REPO="${{ github.event.repository.name }}"
+          OWNER_LOWER="$(printf '%s' "$OWNER" | tr '[:upper:]' '[:lower:]')"
           cat <<EOF > all-allure-results/executor.json
           {
             "name": "GitHub Actions",
@@ -119,7 +121,7 @@ jobs:
             "buildOrder": ${{ github.run_number }},
             "buildName": "Run #${{ github.run_number }}",
             "buildUrl": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
-            "reportUrl": "https://${OWNER,,}.github.io/${REPO}/"
+            "reportUrl": "https://${OWNER_LOWER}.github.io/${REPO}/"
           }
           EOF
 
@@ -139,7 +141,7 @@ jobs:
           path: allure-report
 
   deploy-pages:
-    if: ${{ !cancelled() && github.event_name == 'push' }}
+    if: ${{ success() && github.event_name == 'push' }}
     needs: [merge-reports]
     runs-on: ubuntu-latest
     environment:
